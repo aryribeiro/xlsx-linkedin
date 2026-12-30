@@ -35,7 +35,7 @@
       <label class="solte" id="solte">
         <input type="file" id="arquivo" accept=".xlsx,.zip,.csv" multiple>
         <strong>Escolher a planilha</strong>
-        <span>ou solte aqui o arquivo que começa com AggregateAnalytics</span>
+        <span>ou solte aqui o arquivo AggregateAnalytics e, se tiver, o .zip dos seus dados</span>
       </label>
       <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
       <p class="fraco miudo">Tudo acontece no seu navegador. O arquivo não é enviado a lugar nenhum.</p>
@@ -76,18 +76,28 @@
     </div>
 
     <div class="passos">
-      <h2>Como pegar a planilha</h2>
-      <ol>
-        <li>No computador, abra as suas estatísticas do LinkedIn.</li>
-        <li>Confira se o período está em <b>365 dias</b>.</li>
-        <li>Clique em <b>Exportar</b> e salve o arquivo.</li>
-      </ol>
-      <a class="botao" href="https://www.linkedin.com/analytics/creator/content/?metricType=IMPRESSIONS&amp;timeRange=past_365_days" target="_blank" rel="noopener noreferrer">Abrir minhas estatísticas</a>
-      <details>
-        <summary>Incluir minhas candidaturas</summary>
-        <p class="fraco">Peça ao LinkedIn uma cópia dos seus dados. Quando o arquivo .zip chegar por e-mail, escolha-o junto com a planilha.</p>
-        <a class="botao" href="https://www.linkedin.com/mypreferences/d/download-my-data" target="_blank" rel="noopener noreferrer">Pedir meus dados ao LinkedIn</a>
-      </details>
+      <div class="arquivos">
+        <div>
+          <h2>Como pegar a planilha</h2>
+          <p class="fraco">Traz os números do cartão e dos gráficos.</p>
+          <ol>
+            <li>No computador, abra as suas estatísticas do LinkedIn.</li>
+            <li>Confira se o período está em <b>365 dias</b>.</li>
+            <li>Clique em <b>Exportar</b> e salve o arquivo.</li>
+          </ol>
+          <a class="botao" href="https://www.linkedin.com/analytics/creator/content/?metricType=IMPRESSIONS&amp;timeRange=past_365_days" target="_blank" rel="noopener noreferrer">Abrir minhas estatísticas</a>
+        </div>
+        <div>
+          <h2>Como pegar o .zip</h2>
+          <p class="fraco">Opcional. Acrescenta candidaturas, vagas salvas, conexões e convites.</p>
+          <ol>
+            <li>Peça ao LinkedIn o <b>arquivo de dados maior</b>.</li>
+            <li>Espere o e-mail avisando que ficou pronto.</li>
+            <li>Baixe o .zip e use-o sem descompactar.</li>
+          </ol>
+          <a class="botao" href="https://www.linkedin.com/mypreferences/d/download-my-data" target="_blank" rel="noopener noreferrer">Pedir meus dados</a>
+        </div>
+      </div>
       <details id="busca">
         <summary>Preencher minha busca de emprego</summary>
         <p class="fraco">O LinkedIn não exporta estes números. Preencha os que quiser.</p>

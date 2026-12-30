@@ -53,6 +53,10 @@ main > section.inicio { border-top: 0; padding-block: 28px 72px; }
 .aviso:empty { display: none; }
 
 .passos h2 { font-size: 28px; }
+.arquivos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 40px; }
+.arquivos > div { display: flex; flex-direction: column; }
+.arquivos p { margin-top: 8px; }
+.arquivos .botao { margin-top: auto; }
 .passos ol { padding-left: 22px; margin: 12px 0 20px; }
 .passos li { margin-bottom: 4px; }
 .passos ul { padding-left: 20px; margin-bottom: 0; }
