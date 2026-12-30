@@ -2,7 +2,7 @@
 
 Transforma a planilha de estatísticas que o LinkedIn exporta em cartão animado, gráficos, metas e relatório em Excel.
 
-**No ar:** https://xlsx-linkedin.vercel.app
+**No ar:** https://linkedin2027.vercel.app
 
 ![Prévia do XLSX LinkedIn, com números de exemplo](public/img/og.png)
 

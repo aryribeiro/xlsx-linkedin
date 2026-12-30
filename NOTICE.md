@@ -7,7 +7,7 @@
 - Autor desta versão: **Ary Ribeiro**
 - Copyright (c) 2026 Ary Ribeiro, sobre código MIT de terceiros, com o aviso original mantido em `LICENSE`
 - Repositório: https://github.com/aryribeiro/xlsx-linkedin
-- Em produção: https://xlsx-linkedin.vercel.app/
+- Em produção: https://linkedin2027.vercel.app/
 - LinkedIn: https://www.linkedin.com/in/aryribeiro
 - Licença: MIT (veja o arquivo `LICENSE`)
 
@@ -24,7 +24,7 @@ A licença MIT permite usar, copiar, modificar, mesclar, publicar, distribuir, s
 - Author of this version: **Ary Ribeiro**
 - Copyright (c) 2026 Ary Ribeiro, on top of third-party MIT code, with the original notice kept in `LICENSE`
 - Repository: https://github.com/aryribeiro/xlsx-linkedin
-- Live: https://xlsx-linkedin.vercel.app/
+- Live: https://linkedin2027.vercel.app/
 - LinkedIn: https://www.linkedin.com/in/aryribeiro
 - License: MIT (see the file `LICENSE`)
 
@@ -41,7 +41,7 @@ The MIT License allows you to use, copy, modify, merge, publish, distribute, sub
 - Autor de esta versión: **Ary Ribeiro**
 - Copyright (c) 2026 Ary Ribeiro, sobre código MIT de terceros, con el aviso original conservado en `LICENSE`
 - Repositorio: https://github.com/aryribeiro/xlsx-linkedin
-- En producción: https://xlsx-linkedin.vercel.app/
+- En producción: https://linkedin2027.vercel.app/
 - LinkedIn: https://www.linkedin.com/in/aryribeiro
 - Licencia: MIT (vea el archivo `LICENSE`)
 

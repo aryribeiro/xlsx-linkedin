@@ -5,7 +5,7 @@
   const { metal, suave, volta, TAU } = P.cenas;
   const QUADROS = 36, ATRASO = 8, M = 80;
   const TEXTO = 'Barlow,"Segoe UI",Roboto,Arial,sans-serif', TITULO = '"Barlow Condensed","Arial Narrow",Arial,sans-serif';
-  const BRANCO = '#ffffff', CINZA = '#c3ced9', ENDERECO = 'xlsx-linkedin.vercel.app';
+  const BRANCO = '#ffffff', CINZA = '#c3ced9', ENDERECO = 'linkedin2027.vercel.app';
 
   /* retrato: centro e meia largura; celulas: área da grade de números; some: onde o desenho dá lugar ao fundo liso. */
   const FORMATOS = {
