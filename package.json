@@ -1,0 +1,13 @@
+{
+  "name": "xlsx-linkedin",
+  "version": "1.0.0",
+  "description": "Transforma a planilha de estatísticas do LinkedIn em cartão animado, gráficos, metas e relatório em Excel",
+  "license": "MIT",
+  "author": "Ary Ribeiro",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test \"testes/*.test.js\"",
+    "servir": "node servidor.js"
+  }
+}

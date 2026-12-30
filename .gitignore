@@ -1,0 +1,12 @@
+node_modules/
+.vercel/
+.metrics/
+target/
+coverage/
+.playwright-mcp/
+docs/prompts/
+# Dados pessoais exportados do LinkedIn nunca entram no repositório
+*.xlsx
+*.xls
+*.csv
+*.zip

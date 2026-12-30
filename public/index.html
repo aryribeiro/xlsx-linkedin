@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XLSX LinkedIn: transforme a planilha do LinkedIn em cartão animado</title>
+<meta name="description" content="Escolha a planilha de estatísticas que o LinkedIn exporta e receba um cartão animado, gráficos, metas e um relatório em Excel. Grátis, sem cadastro, e o arquivo não sai do seu aparelho.">
+<link rel="canonical" href="https://xlsx-linkedin.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="XLSX LinkedIn">
+<meta property="og:title" content="Transforme a planilha do LinkedIn em um cartão animado">
+<meta property="og:description" content="Cartão, gráficos, metas e relatório em Excel com os números do seu ano. Grátis e sem cadastro.">
+<meta property="og:url" content="https://xlsx-linkedin.vercel.app/">
+<meta property="og:image" content="https://xlsx-linkedin.vercel.app/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cartão do XLSX LinkedIn com números de exemplo em uma grade de planilha">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1b2a">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preload" href="fontes/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+<header class="topo"><img src="img/icone.svg" alt="" width="36" height="36"><span>XLSX LinkedIn</span></header>
+
+<main>
+  <section class="inicio">
+    <div class="intro">
+      <h1>Transforme a planilha do LinkedIn em um cartão animado</h1>
+      <p class="fraco guia">Escolha o arquivo que o LinkedIn exporta, confira seus números e baixe a imagem pronta para postar.</p>
+      <label class="solte" id="solte">
+        <input type="file" id="arquivo" accept=".xlsx,.zip,.csv" multiple>
+        <strong>Escolher a planilha</strong>
+        <span>ou solte aqui o arquivo que começa com AggregateAnalytics</span>
+      </label>
+      <p class="aviso" id="aviso" role="status" aria-live="polite"></p>
+      <p class="fraco miudo">Tudo acontece no seu navegador. O arquivo não é enviado a lugar nenhum.</p>
+    </div>
+
+    <div class="cartao">
+      <div class="escolhas" role="group" aria-label="Formato do cartão" id="formatos"></div>
+      <div class="moldura" id="moldura">
+        <canvas id="previa" width="1080" height="1350" role="img" aria-label="Prévia do cartão"></canvas>
+        <label class="placa" id="placa" for="foto"><span id="placa-texto">Pôr foto</span></label>
+      </div>
+      <div class="foto" id="linha-foto">
+        <label class="botao"><input type="file" id="foto" accept="image/*"><span id="foto-texto">Colocar minha foto</span></label>
+        <button class="discreto" id="tirar-foto" type="button" hidden>Tirar foto</button>
+      </div>
+      <div class="escolhas" role="group" aria-label="Conteúdo do cartão" id="modelos"></div>
+      <fieldset>
+        <legend id="numeros-titulo">Números do cartão</legend>
+        <div class="campos" id="numeros"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Cor</legend>
+        <div class="cores" id="cores"><label class="livre" title="Escolher outra cor"><input type="color" id="cor-livre" value="#2f7fd6" aria-label="Escolher outra cor"></label></div>
+      </fieldset>
+      <div class="campos junto">
+        <label>Nome <input id="nome" maxlength="40" autocomplete="off"></label>
+        <label>Frase <input id="frase" maxlength="48" autocomplete="off"></label>
+        <label>Fundo <select id="cena"></select></label>
+        <label>Período <select id="periodo"></select></label>
+      </div>
+      <button class="principal" id="baixar-gif" type="button">Baixar GIF</button>
+      <progress id="andamento" max="1" value="0" aria-label="Criação do GIF" hidden></progress>
+      <p class="aviso" id="aviso-gif" role="status" aria-live="polite"></p>
+      <div class="lado-a-lado">
+        <button class="botao" id="baixar-png" type="button">Baixar imagem parada</button>
+        <label class="leve" id="caixa-leve"><input type="checkbox" id="leve"> GIF mais leve</label>
+      </div>
+    </div>
+
+    <div class="passos">
+      <h2>Como pegar a planilha</h2>
+      <ol>
+        <li>No computador, abra as suas estatísticas do LinkedIn.</li>
+        <li>Confira se o período está em <b>365 dias</b>.</li>
+        <li>Clique em <b>Exportar</b> e salve o arquivo.</li>
+      </ol>
+      <a class="botao" href="https://www.linkedin.com/analytics/creator/content/?metricType=IMPRESSIONS&amp;timeRange=past_365_days" target="_blank" rel="noopener noreferrer">Abrir minhas estatísticas</a>
+      <details>
+        <summary>Incluir minhas candidaturas</summary>
+        <p class="fraco">Peça ao LinkedIn uma cópia dos seus dados. Quando o arquivo .zip chegar por e-mail, escolha-o junto com a planilha.</p>
+        <a class="botao" href="https://www.linkedin.com/mypreferences/d/download-my-data" target="_blank" rel="noopener noreferrer">Pedir meus dados ao LinkedIn</a>
+      </details>
+      <details id="busca">
+        <summary>Preencher minha busca de emprego</summary>
+        <p class="fraco">O LinkedIn não exporta estes números. Preencha os que quiser.</p>
+        <div class="campos" id="funil"></div>
+      </details>
+      <details>
+        <summary>O que acontece com meus dados</summary>
+        <ul class="fraco">
+          <li>Planilhas, fotos e textos ficam só na memória desta página e somem quando você a fecha.</li>
+          <li>Não há cadastro, cookies nem medição de uso.</li>
+          <li>Os links para o LinkedIn abrem o site deles, com as regras de privacidade deles.</li>
+          <li>O serviço que hospeda o site pode registrar acessos técnicos, como qualquer site.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section id="painel" aria-labelledby="painel-titulo">
+    <div class="faixa"><h2 id="painel-titulo">Seus números</h2><span class="selo" id="selo"></span><button class="botao" id="baixar-excel" type="button">Baixar relatório em Excel</button></div>
+    <div class="folha">
+      <div class="barra-formula"><span id="celula-nome"></span><p id="celula-texto" aria-live="polite"></p></div>
+      <div class="grade" id="fichas"></div>
+    </div>
+    <p class="fraco miudo">Clique em um número para ver o valor exato e como ele é calculado.</p>
+  </section>
+
+  <section class="dupla">
+    <div>
+      <h2>Compare com o período anterior</h2>
+      <div class="escolhas curtas" role="group" aria-label="Tamanho do período" id="janelas"></div>
+      <div id="comparacao"></div>
+    </div>
+    <div>
+      <h2>Calcule sua meta de seguidores</h2>
+      <label class="campo-meta">Quero chegar a <input id="alvo" type="number" min="1" max="99999999" inputmode="numeric"></label>
+      <p id="meta-texto" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section id="posts-bloco">
+    <div class="faixa"><h2>Seus melhores posts</h2><label class="ordem">Ordenar por <select id="ordem"><option value="impressoes">Impressões</option><option value="engajamentos">Engajamentos</option><option value="taxa">Taxa de engajamento</option></select></label></div>
+    <div class="rolagem"><table class="posts" id="posts"></table></div>
+  </section>
+
+  <section>
+    <h2>Gráficos</h2>
+    <div class="graficos" id="graficos"></div>
+  </section>
+
+  <section id="publico-bloco">
+    <h2>Seu público</h2>
+    <div class="escolhas curtas" role="group" aria-label="Qual público mostrar" id="publicos"></div>
+    <div class="graficos" id="graficos-publico"></div>
+    <div id="empresas-bloco" hidden>
+      <h3 id="empresas-titulo">Empresas de quem vê você</h3>
+      <ul class="empresas" id="empresas"></ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>O que seus números sugerem</h2>
+    <div class="dicas" id="dicas"></div>
+  </section>
+
+  <section id="texto-bloco">
+    <h2>Texto para acompanhar o cartão</h2>
+    <div class="escolhas curtas" role="group" aria-label="Estilo do texto" id="estilos"></div>
+    <textarea id="texto-post" rows="13" aria-label="Texto do post, pode editar"></textarea>
+    <div class="lado-a-lado"><button class="botao" id="copiar-post" type="button">Copiar texto do post</button><span class="fraco miudo" id="contagem"></span></div>
+    <div id="resumo-bloco">
+      <h3>Resumo para o currículo</h3>
+      <p id="resumo"></p>
+      <button class="discreto" id="copiar" type="button">Copiar resumo</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>XLSX LinkedIn</strong></p>
+  <p>Desenvolvido por <a href="https://www.linkedin.com/in/aryribeiro" target="_blank" rel="noopener"><strong>Ary Ribeiro</strong></a></p>
+  <p class="fraco miudo">Projeto independente, sem vínculo com o LinkedIn. <a href="https://github.com/aryribeiro/xlsx-linkedin" target="_blank" rel="noopener">Código aberto e licenças</a></p>
+</footer>
+<div id="dica" role="tooltip" hidden></div>
+<script src="js/leitor.js"></script>
+<script src="js/analises.js"></script>
+<script src="js/metricas.js"></script>
+<script src="js/textos.js"></script>
+<script src="js/excel.js"></script>
+<script src="js/cenas.js"></script>
+<script src="js/cartao.js"></script>
+<script src="js/gif.js"></script>
+<script src="js/graficos.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
