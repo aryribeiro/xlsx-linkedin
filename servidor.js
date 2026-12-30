@@ -1,6 +1,6 @@
 /* Servidor local com os mesmos cabeçalhos da Vercel: node servidor.js [porta] */
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path');
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.woff2': 'font/woff2' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.woff2': 'font/woff2' };
 const raiz = path.join(__dirname, 'public'), porta = +process.argv[2] || 8137;
 const cabecalhos = Object.fromEntries(require('./vercel.json').headers[0].headers.map((h) => [h.key, h.value]));
 http.createServer((req, res) => {
