@@ -6,6 +6,21 @@
 @font-face { font-family: "Barlow Condensed"; src: url(../fontes/barlow-condensed-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 :root { color-scheme: dark; --fundo: #0e1b2a; --painel: #15273a; --linha: #2b4159; --borda: #587692; --texto: #eef3f7; --fraco: #a9bac9; --ambar: #f2a33a; --tinta: #14202c; --titulo: "Barlow Condensed", "Arial Narrow", Arial, sans-serif; }
 * { box-sizing: border-box; }
+/* Cursores, barra de rolagem e barra de status do celular (theme-color no HTML) usam o mesmo âmbar. */
+:root { --seta: url(../img/cursor-seta.png) 4 2, default; --mao: url(../img/cursor-mao.png) 11 3, pointer; cursor: var(--seta); scrollbar-color: var(--ambar) var(--painel); }
+@supports (cursor: image-set(url(x.png) 1x) 0 0, auto) {
+  :root { --seta: image-set(url(../img/cursor-seta.png) 1x, url(../img/cursor-seta-2x.png) 2x) 4 2, default; --mao: image-set(url(../img/cursor-mao.png) 1x, url(../img/cursor-mao-2x.png) 2x) 11 3, pointer; }
+}
+a, select, input[type=checkbox], input[type=color], .leve, ::file-selector-button { cursor: var(--mao); }
+@supports not (scrollbar-color: auto) {
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--painel); }
+  ::-webkit-scrollbar-thumb { background: var(--ambar); }
+}
+/* O Safari novo do iPhone ignora o theme-color e copia a cor do que está fixo no topo. */
+@supports (-webkit-touch-callout: none) {
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: 6px; z-index: 4; background: var(--ambar); pointer-events: none; }
+}
 [hidden] { display: none !important; }
 body { margin: 0; background: var(--fundo); color: var(--texto); font: 400 17px/1.55 Barlow, "Segoe UI", Roboto, Arial, sans-serif; }
 .topo, main, footer { max-width: 1160px; margin: 0 auto; padding-inline: 24px; }
@@ -27,11 +42,11 @@ main > section.inicio { border-top: 0; padding-block: 28px 72px; }
 .guia { font-size: 20px; max-width: 34em; margin-bottom: 30px; }
 
 /* A célula selecionada: borda grossa e alça no canto. É a marca do site. */
-.solte { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 30px 28px; margin-bottom: 14px; background: var(--painel); border: 4px solid var(--ambar); cursor: pointer; }
+.solte { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 30px 28px; margin-bottom: 14px; background: var(--painel); border: 4px solid var(--ambar); cursor: var(--mao); }
 .solte::after { content: ""; position: absolute; right: -11px; bottom: -11px; width: 14px; height: 14px; background: var(--ambar); border: 3px solid var(--fundo); }
 .solte:hover, .solte.sobre { background: #1d354e; }
 .solte:focus-within { outline: 3px solid var(--texto); outline-offset: 4px; }
-.solte input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.solte input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: var(--mao); }
 .solte strong { font: 700 32px/1.1 var(--titulo); }
 .solte span { color: var(--fraco); }
 .aviso { font-weight: 500; color: var(--ambar); }
@@ -43,10 +58,10 @@ main > section.inicio { border-top: 0; padding-block: 28px 72px; }
 .passos ul { padding-left: 20px; margin-bottom: 0; }
 details { border-top: 1px solid var(--linha); padding-block: 14px; }
 .passos details:first-of-type { margin-top: 32px; }
-summary { cursor: pointer; font-weight: 600; padding-block: 4px; }
+summary { cursor: var(--mao); font-weight: 600; padding-block: 4px; }
 details .botao { margin-top: 14px; }
 
-button { font: inherit; color: var(--texto); background: none; border: 0; cursor: pointer; }
+button { font: inherit; color: var(--texto); background: none; border: 0; cursor: var(--mao); }
 .botao { display: inline-block; padding: 11px 20px; border: 2px solid var(--borda); border-radius: 3px; color: var(--texto); font-weight: 600; text-align: center; text-decoration: none; }
 .botao:hover { background: var(--linha); }
 .principal { padding: 14px; border-radius: 3px; background: var(--ambar); color: var(--tinta); font: 700 26px/1.2 var(--titulo); }
@@ -76,21 +91,21 @@ legend { padding: 0; font-weight: 600; }
 .curtas { max-width: 420px; margin: 20px 0; }
 .moldura { position: relative; }
 /* Mesma posição, tamanho e corte da placa pintada no cartão. */
-.placa { position: absolute; left: 50%; top: 19.4%; width: 32.6%; aspect-ratio: 1; transform: translate(-50%, -50%); clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%); display: flex; align-items: flex-end; justify-content: center; cursor: pointer; }
+.placa { position: absolute; left: 50%; top: 19.4%; width: 32.6%; aspect-ratio: 1; transform: translate(-50%, -50%); clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%); display: flex; align-items: flex-end; justify-content: center; cursor: var(--mao); }
 .moldura[data-formato=quadrado] .placa { left: 19.8%; top: 19.8%; width: 24.8%; }
 .placa span { background: var(--texto); color: var(--tinta); font-weight: 600; font-size: 14px; line-height: 1; padding: 7px 12px; margin-bottom: 8px; }
 .placa.com-foto span { opacity: 0; }
 .placa.com-foto:hover span { opacity: 1; }
 .foto { display: flex; align-items: center; gap: 10px; }
-.foto .botao { flex: 1; position: relative; cursor: pointer; }
-.foto input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.foto .botao { flex: 1; position: relative; cursor: var(--mao); }
+.foto input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: var(--mao); }
 .foto .botao:focus-within, .livre:focus-within { outline: 3px solid var(--ambar); outline-offset: 3px; }
 .cores { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
 .cores button, .livre { width: 40px; height: 40px; border-radius: 3px; border: 3px solid var(--fundo); outline: 2px solid transparent; }
 .cores button[aria-pressed=true], .livre.marcada { outline-color: var(--texto); }
 .cores button:focus-visible { outline: 3px solid var(--ambar); }
-.livre { overflow: hidden; background: conic-gradient(#d8322f, #f2a33a, #6b8e3d, #12908e, #2f7fd6, #8a97a6, #d8322f); cursor: pointer; }
-.livre input { width: 100%; height: 100%; padding: 0; opacity: 0; cursor: pointer; }
+.livre { overflow: hidden; background: conic-gradient(#d8322f, #f2a33a, #6b8e3d, #12908e, #2f7fd6, #8a97a6, #d8322f); cursor: var(--mao); }
+.livre input { width: 100%; height: 100%; padding: 0; opacity: 0; cursor: var(--mao); }
 progress { width: 100%; height: 8px; accent-color: var(--ambar); }
 
 .faixa { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-bottom: 24px; }
