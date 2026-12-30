@@ -5,7 +5,24 @@
 
   class ErroDeLeitura extends Error {}
 
-  const TAMANHO_MAXIMO = 80e6;
+  /* Limites para arquivo adulterado: total aberto na memória e colunas por linha (o export usa menos de 20). */
+  const TAMANHO_MAXIMO = 80e6, COLUNAS_MAXIMAS = 256;
+  const grandeDemais = () => new ErroDeLeitura('O arquivo é grande demais para ser um export do LinkedIn.');
+
+  /* Conta os bytes que saem de verdade; o tamanho declarado no arquivo pode mentir. */
+  async function abrirParte(bruto, metodo, resta) {
+    if (metodo === 0) { if (bruto.length > resta) throw grandeDemais(); return bruto; }
+    const leitor = new Blob([bruto]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), pedacos = []; let tamanho = 0;
+    for (;;) {
+      const { done, value } = await leitor.read(); if (done) break;
+      tamanho += value.length;
+      if (tamanho > resta) { leitor.cancel().catch(() => {}); throw grandeDemais(); }
+      pedacos.push(value);
+    }
+    const tudo = new Uint8Array(tamanho); let onde = 0;
+    for (const x of pedacos) { tudo.set(x, onde); onde += x.length; }
+    return tudo;
+  }
 
   async function abrirZip(buffer, interessa) {
     const v = new DataView(buffer);
@@ -14,7 +31,7 @@
     if (fim < 0) throw new ErroDeLeitura('Esse arquivo não parece ser do LinkedIn. Envie o .xlsx das estatísticas ou o .zip dos seus dados.');
     const total = v.getUint16(fim + 10, true);
     let p = v.getUint32(fim + 16, true);
-    const saida = {};
+    const saida = {}; let resta = TAMANHO_MAXIMO;
     for (let i = 0; i < total; i++) {
       const metodo = v.getUint16(p + 10, true);
       const comprimido = v.getUint32(p + 20, true);
@@ -24,12 +41,10 @@
       const nome = new TextDecoder().decode(new Uint8Array(buffer, p + 46, tamNome));
       p += 46 + tamNome + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
       if (!interessa(nome)) continue;
-      if (aberto > TAMANHO_MAXIMO) throw new ErroDeLeitura('O arquivo é grande demais para ser um export do LinkedIn.');
+      if (aberto > resta) throw grandeDemais();
       const dados = inicio + 30 + v.getUint16(inicio + 26, true) + v.getUint16(inicio + 28, true);
-      const bruto = new Uint8Array(buffer, dados, comprimido);
-      saida[nome] = metodo === 0
-        ? new TextDecoder().decode(bruto)
-        : await new Response(new Blob([bruto]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+      const parte = await abrirParte(new Uint8Array(buffer, dados, comprimido), metodo, resta);
+      resta -= parte.length; saida[nome] = new TextDecoder().decode(parte);
     }
     return saida;
   }
@@ -61,6 +76,7 @@
         for (const c of (linha[1] || '').matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
           const ref = /\br="([A-Z]+)\d+"/.exec(c[1]);
           const coluna = ref ? [...ref[1]].reduce((a, l) => a * 26 + l.charCodeAt(0) - 64, 0) - 1 : proxima;
+          if (coluna >= COLUNAS_MAXIMAS) continue;
           const corpo = c[2] || '';
           const valor = (/<v>([^<]*)<\/v>/.exec(corpo) || [])[1];
           celulas[coluna] = (/\bt="s"/.test(c[1]) ? compartilhados[+valor] : valor === undefined ? textos(corpo) : semEntidades(valor)) || '';
